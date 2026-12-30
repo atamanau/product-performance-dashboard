@@ -1,0 +1,217 @@
+table Metrics
+	lineageTag: cb4d2d04-4fc8-4a22-b99d-49c18813a6d9
+
+	/// Service filters flow to Offers only. The denominator includes tickets with no eligible offer.
+	measure 'Paid tickets' = CALCULATE(COUNTROWS(Checkouts), Checkouts[Paid] = 1)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 46cba08d-8062-46aa-a54d-688f46237654
+
+	measure 'Eligible tickets' = COALESCE(CALCULATE(DISTINCTCOUNT(Offers[Checkout ID]), Checkouts[Paid] = 1), 0)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: fe18a55b-5864-4ff3-a0df-bac051f2c18f
+
+	measure 'Tickets with extras' = COALESCE(CALCULATE(DISTINCTCOUNT(Offers[Checkout ID]), Offers[Purchased] = 1), 0)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: bd326aff-e527-4f6a-843c-06c12d788732
+
+	measure 'Units sold' = COALESCE(SUM(Offers[Purchased]), 0)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 8cbf0026-d178-4b8a-a84f-ec960d11fa4e
+
+	measure 'Extra revenue' = DIVIDE(COALESCE(SUM(Offers[Revenue cents]), 0), 100)
+		formatString: "€"#,0
+		displayFolder: Sales
+		lineageTag: d50f28a4-6a06-4f5d-9759-4d19c450f330
+
+	measure 'Revenue per ticket' = DIVIDE([Extra revenue], [Paid tickets])
+		formatString: "€"0.00
+		displayFolder: Sales
+		lineageTag: 38ac3c40-2b22-489f-af83-af50902c2494
+
+	measure 'Attach rate' = DIVIDE([Tickets with extras], [Paid tickets])
+		formatString: 0.00%
+		displayFolder: Sales
+		lineageTag: 5de11cb3-afd1-44fc-ab0e-08f812d6d988
+
+	measure Availability = DIVIDE([Eligible tickets], [Paid tickets])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 1c117132-4eba-484c-a137-953c583188f6
+
+	measure 'Eligible purchase rate' = DIVIDE([Tickets with extras], [Eligible tickets])
+		formatString: 0.00%
+		displayFolder: Sales
+		lineageTag: b43f1d81-197f-4c98-b355-bf98445e34b0
+
+	measure 'Revenue PY' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			RETURN IF(BaseYear = 2024, CALCULATE([Extra revenue], 'Calendar'[Year] = BaseYear))
+		formatString: "€"#,0
+		displayFolder: Comparison
+		lineageTag: fa0b7ff0-fe53-4ba8-b061-8bb5cef7adb8
+
+	measure 'Revenue growth' = DIVIDE([Extra revenue] - [Revenue PY], [Revenue PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparison
+		lineageTag: ca85cfb0-bd71-4b54-b98b-1284c3dbc3e4
+
+	measure 'Ticket growth' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			VAR PriorTickets = CALCULATE([Paid tickets], 'Calendar'[Year] = BaseYear)
+			RETURN DIVIDE([Paid tickets] - PriorTickets, PriorTickets)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparison
+		lineageTag: 3fdbd3fc-d155-4bb3-8288-05cec974060a
+
+	measure 'Revenue per ticket PY' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			RETURN CALCULATE([Revenue per ticket], 'Calendar'[Year] = BaseYear)
+		formatString: "€"0.00
+		displayFolder: Comparison
+		lineageTag: 9d0783e7-eb56-4675-84a6-6a6b901bad8e
+
+	measure 'Attach PY' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			RETURN CALCULATE([Attach rate], 'Calendar'[Year] = BaseYear)
+		formatString: 0.00%
+		displayFolder: Comparison
+		lineageTag: f492ea1d-74b3-4179-b96a-306029c0494d
+
+	measure 'Attach change' = IF(NOT ISBLANK([Attach PY]) && NOT ISBLANK([Attach rate]), 100 * ([Attach rate] - [Attach PY]))
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Comparison
+		lineageTag: 637e31be-ebde-416b-8134-61de209b073a
+
+	measure 'Availability change' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			VAR PreviousRate = CALCULATE([Availability], 'Calendar'[Year] = BaseYear)
+			RETURN IF(NOT ISBLANK(PreviousRate) && NOT ISBLANK([Availability]), 100 * ([Availability] - PreviousRate))
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Comparison
+		lineageTag: 2a8ff0cb-a954-4774-994f-0dd0c57fde85
+
+	measure 'Purchase rate change' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			VAR PreviousRate = CALCULATE([Eligible purchase rate], 'Calendar'[Year] = BaseYear)
+			RETURN IF(NOT ISBLANK(PreviousRate) && NOT ISBLANK([Eligible purchase rate]), 100 * ([Eligible purchase rate] - PreviousRate))
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Comparison
+		lineageTag: bd03d9a7-234a-4436-a0ff-70fd72b6ef14
+
+	measure 'Eligible offers' = COALESCE(COUNTROWS(Offers), 0)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 92a6ab21-880e-4259-a97f-46bb8c2096ca
+
+	measure 'Tracked offers' = COALESCE(SUM(Offers[Tracked]), 0)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 3864107d-f319-41bd-b3e7-4fe182ccc9f6
+
+	measure Displays = COALESCE(SUM(Offers[Shown]), 0)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 8a771842-dffe-4d14-9bf7-1fec5f2ce4d7
+
+	measure Selections = COALESCE(SUM(Offers[Selected]), 0)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 79a95086-3131-4d43-9fc6-35244a642be7
+
+	measure 'Tracked purchases' = CALCULATE([Units sold], Offers[Selected] = 1)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 6ffbc9ed-a58f-4579-a0d6-9d434a92e14b
+
+	measure 'Outside funnel' = [Units sold] - [Tracked purchases]
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 29b58765-6b26-4ab2-b4e0-ab59a6c030c5
+
+	measure 'Unpaid selections' = CALCULATE([Selections], Checkouts[Paid] = 0)
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 1959d4d8-5d2a-429b-b41c-261582851354
+
+	measure 'Removed extras' = [Selections] - [Tracked purchases] - [Unpaid selections]
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 7622afa6-ccb0-404a-a6ac-4bc49a516140
+
+	measure 'Tracking coverage' = DIVIDE([Tracked offers], [Eligible offers])
+		formatString: 0.0%
+		displayFolder: Funnel
+		lineageTag: 444fde05-bf98-443b-abde-99f0aced9f61
+
+	measure 'Coverage PY' =
+			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
+			RETURN CALCULATE([Tracking coverage], 'Calendar'[Year] = BaseYear)
+		formatString: 0.0%
+		displayFolder: Comparison
+		lineageTag: 830d3bbc-b6fa-482f-9bd5-d55a118eb41f
+
+	measure 'Display rate' = DIVIDE([Displays], [Tracked offers])
+		formatString: 0.0%
+		displayFolder: Funnel
+		lineageTag: 10dec7ac-06f7-48ec-ac5a-aab660712c39
+
+	measure 'Selection rate' = DIVIDE([Selections], [Displays])
+		formatString: 0.0%
+		displayFolder: Funnel
+		lineageTag: 61a17cf2-d8a1-4068-90bc-f469ed42c3e7
+
+	measure 'Purchase after selection' = DIVIDE([Tracked purchases], [Selections])
+		formatString: 0.0%
+		displayFolder: Funnel
+		lineageTag: 327670d9-fffb-469a-9641-c35b66766fd0
+
+	measure 'Offer count' =
+			SWITCH(SELECTEDVALUE(Metrics[Step]),
+			    1, [Eligible offers],
+			    2, [Tracked offers],
+			    3, [Displays],
+			    4, [Selections],
+			    5, [Tracked purchases])
+		formatString: #,0
+		displayFolder: Funnel
+		lineageTag: 47acb602-836c-4d3a-adea-4b753a95d702
+
+	measure 'Comparison period' =
+			VAR ReportYear = SELECTEDVALUE('Calendar'[Year])
+			RETURN SWITCH(ReportYear, 2025, "2025 vs 2024", 2024, "2024", "Both years")
+		isHidden
+		displayFolder: Titles
+
+	measure 'Monthly revenue title' = "Extra revenue by month (EUR)   /   " & [Comparison period]
+		isHidden
+		displayFolder: Titles
+
+	measure 'Monthly attach title' = "Share of tickets with an extra   /   " & [Comparison period]
+		isHidden
+		displayFolder: Titles
+
+	measure 'Monthly tracking title' = "Tracking coverage   /   " & [Comparison period]
+		isHidden
+		displayFolder: Titles
+
+	column Stage
+		dataType: string
+		lineageTag: c205e05a-3a4f-4a60-9b8e-b439b5df9a37
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: Step
+
+	column Step
+		dataType: int64
+		isHidden
+		lineageTag: b458d360-2b2d-406c-937e-753768f864bf
+		summarizeBy: none
+		sourceColumn: Step
+
+	partition Metrics = m
+		mode: import
+		source = #table(type table [Step = Int64.Type, Stage = text], {{1,"Eligible"}, {2,"Trackable"}, {3,"Displayed"}, {4,"Selected"}, {5,"Purchased"}})

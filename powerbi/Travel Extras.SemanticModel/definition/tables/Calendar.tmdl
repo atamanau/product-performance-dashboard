@@ -1,0 +1,46 @@
+table Calendar
+	lineageTag: c4cd7bb0-729f-45bb-b11d-bec83a526de1
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd MMM yyyy
+		lineageTag: 14ee70de-5e9b-4a7c-a0b2-f511564bd5d2
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c6b06db2-1a0c-40f5-90b6-26f05d5863df
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		lineageTag: 945eca3e-81c1-463a-a547-25864c09c0a4
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month number'
+
+	column 'Month number'
+		dataType: int64
+		isHidden
+		lineageTag: ed8f1c69-f5e6-4e17-91b8-f2112787e296
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Start = #date(2024, 1, 1),
+				    Days = List.Dates(Start, Duration.Days(#date(2026, 1, 1) - Start), #duration(1, 0, 0, 0)),
+				    Dates = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    Years = Table.AddColumn(Dates, "Year", each Date.Year([Date]), Int64.Type),
+				    Months = Table.AddColumn(Years, "MonthNo", each Date.Month([Date]), Int64.Type)
+				in
+				    Table.AddColumn(Months, "Month", each Date.ToText([Date], "MMM", "en-GB"), type text)

@@ -56,6 +56,32 @@ Two differences are worth checking. The 3,637 paid tickets with no eligible offe
 
 A direct join from offers to events can turn a single paid bag into two sales if both its display and selection were recorded. Aggregate events to one row per checkout and service before joining. Keep the checkout population separate so that an inner join doesn't remove tickets without eligible offers.
 
+## Prepare the Power BI model
+
+After generating the source files, run these commands from the repository root with the same Python 3.12 environment:
+
+```powershell
+python -m pip install -r requirements.txt
+python .\prepare.py
+```
+
+The [preparation script](../prepare.py) runs the [SQL transformations](../prepare.sql) in DuckDB. It checks checkout and offer keys, reconciles revenue in cents, and rejects purchases on unpaid tickets. It writes two CSVs to `data/model`:
+
+| Import | Grain | Why it stays separate |
+| --- | --- | --- |
+| `bookings.csv` | One row per checkout, including unpaid visits | All paid tickets count towards the attach rate denominator, including those without an eligible extra. |
+| `opportunities.csv` | One row per eligible checkout and service | A single row holds the amount sold and the recorded display and selection flags. Missing website events don't remove a sale. |
+
+The script also generates the local `DataFolder` parameter in `powerbi/Travel Extras.SemanticModel/definition/expressions.tmdl`. Run it before loading the model and again if the folder moves. The parameter contains a machine-specific path, so it isn't tracked in Git.
+
+### Filter behaviour
+
+The [relationships](<../powerbi/Travel Extras.SemanticModel/definition/relationships.tmdl>) filter from Calendar to Checkouts and from Checkouts and Services to Offers. Selecting a service doesn't filter Checkouts back through Offers. The [DAX measures](<../powerbi/Travel Extras.SemanticModel/definition/tables/Metrics.tmdl>) therefore answer two different questions with the same purchase count.
+
+For example, in 2025 passengers bought 1,703 bicycle spaces. That's 3.02% of all 56,467 paid tickets, but 8.55% of the 19,909 tickets eligible for a bicycle space. Filtering to Flexible ticket and Plus gives zero purchases and no eligible tickets. The attach rate is zero, while the eligible purchase rate is blank.
+
+The funnel uses checkout-service pairs, including unpaid visits. Its stage list is disconnected from the booking tables so that selecting a stage chooses a measure rather than filtering the population. In 2025, 15,033 tracked purchases plus 3,995 purchases outside the recorded sequence reconcile to 19,028 units sold.
+
 ## Scope of the simulation
 
 The sample spans January 2024 to December 2025. It varies demand by season, market and day of the week. Fare mix, capacity, device and tracking coverage can change independently. Passengers can see an offer without selecting it, remove a selection or leave before payment. The [measurement notes](measurement.md) explain which records belong in each rate.
