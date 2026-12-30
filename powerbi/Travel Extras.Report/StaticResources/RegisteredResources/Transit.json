@@ -1,0 +1,41 @@
+{
+  "name": "Transit",
+  "dataColors": [
+    "#00746E",
+    "#BD572D",
+    "#24476A",
+    "#825788",
+    "#34989C",
+    "#BB8422",
+    "#486DB0",
+    "#AA4761"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#132F48",
+  "tableAccent": "#00746E",
+  "good": "#00746E",
+  "neutral": "#AD741B",
+  "bad": "#B83B36",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#132F48"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#132F48"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#132F48"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#384F62"
+    }
+  }
+}

@@ -74,6 +74,12 @@ The [preparation script](../prepare.py) runs the [SQL transformations](../prepar
 
 The script also generates the local `DataFolder` parameter in `powerbi/Travel Extras.SemanticModel/definition/expressions.tmdl`. Run it before loading the model and again if the folder moves. The parameter contains a machine-specific path, so it isn't tracked in Git.
 
+## Open the report
+
+After preparation, open [Travel Extras.pbip](<../powerbi/Travel Extras.pbip>) in Power BI Desktop and select **Home > Refresh**. The report opens on 2025. With all other filters cleared, Sales overview should show 56,467 paid tickets and EUR 142,431 in extra revenue. The import totals above cover both years.
+
+The six slicers carry across Sales overview, Availability and purchase, and Checkout funnel. In Desktop, **Ctrl+click Reset filters** to restore 2025 and clear the other selections without leaving the current page. Hover over a KPI card's **?** icon for its definition. PY means the same months in the previous year. The sample starts in 2024, so prior-year comparisons are blank for that year.
+
 ### Filter behaviour
 
 The [relationships](<../powerbi/Travel Extras.SemanticModel/definition/relationships.tmdl>) filter from Calendar to Checkouts and from Checkouts and Services to Offers. Selecting a service doesn't filter Checkouts back through Offers. The [DAX measures](<../powerbi/Travel Extras.SemanticModel/definition/tables/Metrics.tmdl>) therefore answer two different questions with the same purchase count.
