@@ -1,0 +1,3 @@
+# Count SQL and the Power BI semantic model in the repository language statistics.
+*.sql linguist-detectable=true
+*.tmdl linguist-detectable=true
