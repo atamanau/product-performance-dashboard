@@ -1,0 +1,54 @@
+table Checkouts
+	lineageTag: 660ccb67-6e23-4b0f-b7d1-b8cdb4427867
+
+	column 'Checkout ID'
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: a45a7d2f-b636-465f-9283-0e9da44912ce
+		summarizeBy: none
+		sourceColumn: checkout_id
+
+	column 'Booking date'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 10610e9f-6f2f-462b-a4d8-776a8ca2d985
+		summarizeBy: none
+		sourceColumn: booking_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Market
+		dataType: string
+		lineageTag: 03f1ce1c-20bd-4048-94f3-5ab76a5f21b2
+		summarizeBy: none
+		sourceColumn: market
+
+	column Device
+		dataType: string
+		lineageTag: 3145e96e-0d0b-4122-9fe4-2f986c94fe38
+		summarizeBy: none
+		sourceColumn: device
+
+	column Fare
+		dataType: string
+		lineageTag: 98f81907-ad47-4fb6-ba7a-15e142df714d
+		summarizeBy: none
+		sourceColumn: fare
+
+	column Paid
+		dataType: int64
+		isHidden
+		lineageTag: c38ccc9f-19e8-4f2d-a8ce-98c9c7f2f70b
+		summarizeBy: none
+		sourceColumn: paid
+
+	partition Checkouts = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\bookings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true])
+				in
+				    Table.TransformColumnTypes(Headers, {{"checkout_id", Int64.Type}, {"booking_date", type date}, {"market", type text}, {"device", type text}, {"fare", type text}, {"paid", Int64.Type}}, "en-GB")

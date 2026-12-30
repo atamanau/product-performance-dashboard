@@ -1,0 +1,13 @@
+table Services
+	lineageTag: 198c1355-0762-4d17-be23-250388eaec86
+
+	column Service
+		dataType: string
+		isKey
+		lineageTag: 8a448d01-76fc-475e-be15-939d6d2fcf92
+		summarizeBy: none
+		sourceColumn: Service
+
+	partition Services = m
+		mode: import
+		source = #table(type table [Service = text], {{"Bicycle space"}, {"Extra legroom"}, {"Flexible ticket"}, {"Second bag"}})

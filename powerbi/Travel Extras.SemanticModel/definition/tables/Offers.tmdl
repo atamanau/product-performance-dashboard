@@ -1,0 +1,54 @@
+table Offers
+	isHidden
+	lineageTag: 347e0473-1fbe-4dd7-998b-01bb0207970f
+
+	column 'Checkout ID'
+		dataType: int64
+		lineageTag: 18e0756d-21db-4961-a393-b51ec002b2d5
+		summarizeBy: none
+		sourceColumn: checkout_id
+
+	column Service
+		dataType: string
+		lineageTag: d82e9c3c-1adf-4352-a2e5-98997df4d1de
+		summarizeBy: none
+		sourceColumn: service
+
+	column Purchased
+		dataType: int64
+		lineageTag: 7fc77856-5efa-40e5-9e89-5f2b27a69579
+		summarizeBy: sum
+		sourceColumn: purchased
+
+	column 'Revenue cents'
+		dataType: int64
+		lineageTag: d685d0e5-ee72-4d86-86f6-8853937712eb
+		summarizeBy: sum
+		sourceColumn: revenue_cents
+
+	column Tracked
+		dataType: int64
+		lineageTag: b887f092-ba2e-4dc4-bd1d-1a1d75a18815
+		summarizeBy: sum
+		sourceColumn: tracked
+
+	column Shown
+		dataType: int64
+		lineageTag: 5cab458c-479c-4391-a9c6-696ec3e74d31
+		summarizeBy: sum
+		sourceColumn: shown
+
+	column Selected
+		dataType: int64
+		lineageTag: 84930baa-cd28-4bfd-832d-78462690761e
+		summarizeBy: sum
+		sourceColumn: selected
+
+	partition Offers = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\opportunities.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true])
+				in
+				    Table.TransformColumnTypes(Headers, {{"checkout_id", Int64.Type}, {"service", type text}, {"purchased", Int64.Type}, {"revenue_cents", Int64.Type}, {"tracked", Int64.Type}, {"shown", Int64.Type}, {"selected", Int64.Type}}, "en-GB")

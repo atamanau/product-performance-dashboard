@@ -1,0 +1,11 @@
+relationship 3b7dfce9-5d80-4ef6-9373-f9c03488236b
+	fromColumn: Checkouts.'Booking date'
+	toColumn: Calendar.Date
+
+relationship 2d078d8c-410b-4eae-b571-594595d8cd4c
+	fromColumn: Offers.'Checkout ID'
+	toColumn: Checkouts.'Checkout ID'
+
+relationship 6ab4b500-f16d-41f9-9cfd-70b676fcd366
+	fromColumn: Offers.Service
+	toColumn: Services.Service
