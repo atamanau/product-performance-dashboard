@@ -1,30 +1,14 @@
 # Travel Extras | Power BI Desktop
 
-Open [Travel Extras.pbip](<Travel Extras.pbip>) in Power BI Desktop. If you're starting from the source files, [prepare the imports](#refresh-locally) first.
+To look at the report without any setup, download [Travel Extras.pbix](<Travel Extras.pbix>) and open it in Power BI Desktop. It includes the imported data.
+
+To work with the source files, open [Travel Extras.pbip](<Travel Extras.pbip>) instead. [Prepare the imports](#refresh-locally) first.
 
 The three tabs share the year, month, market, device, fare and service selections. In Desktop, **Ctrl+click Reset filters** to restore 2025 and clear the other selections without changing pages. Hover over a KPI card and then the **?** in its header for the definition.
 
 The monthly charts show the years being compared. PY means the same months in the previous year. The sample starts in 2024, so comparisons with 2023 are blank. Green and red highlight increases and decreases, respectively. The signs still show the direction without colour. Revenue totals are displayed in whole euros, but the calculations use cents.
 
-[Read the business analysis](../docs/findings.md) for the comparison between ticket growth, eligibility and website tracking.
-
-## Monthly performance review
-
-I'd start with the last complete month and the same month a year earlier. The report uses the date checkout began, so a promotion that moved from one month to another can change the comparison. Reset the filters before moving to a different question.
-
-| Who needs the answer? | Where to look | What to do with it |
-| --- | --- | --- |
-| Commercial lead | Sales overview: growth in tickets and extra revenue, then revenue per ticket | If revenue per ticket falls, identify the services behind the change before discussing price. Check base fare margin separately for bundled services. |
-| Product manager and operations planner | Availability and purchase: compare availability with purchase rate among eligible tickets | If fewer passengers qualified, check fare rules and departure capacity. If eligibility held up, inspect the offer and the step where people left. |
-| Market manager and analyst | Checkout funnel: compare tracking coverage by device and market with the previous year | If coverage changes abruptly, identify the affected dates and devices. Don't rank markets on tracked conversion while their coverage isn't comparable. |
-
-### When the figures disagree
-
-The first check is whether **tracked purchases + purchases outside the funnel = units sold** for the same filters. In 2025, 15,033 + 3,995 = 19,028. That checks the split, not the source. Before circulating a monthly report, the analyst should also reconcile paid tickets and revenue in cents against the independent booking records.
-
-If booking totals disagree, pause the affected commercial figures and check the refresh, join keys and date filters. If sales reconcile but tracking coverage changes, keep the sales figures and flag the affected funnel comparison. In this case, the first follow-up belongs with the mobile tracking team for Spain and Portugal.
-
-I'd keep a short record of each exception: **market and period, decision affected, person following up, evidence needed to close it**. Product and Commercial should agree any change to eligibility rules before Analytics changes the measure. If a fare starts including an extra, record the effective date so that next year's comparison can be explained.
+[Read the business analysis](../docs/findings.md) for the comparison between ticket growth, eligibility and website tracking. The [monthly review guide](../docs/monthly-review.md) suggests how a team could use the report.
 
 ## Three questions to explore
 

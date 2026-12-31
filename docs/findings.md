@@ -50,7 +50,7 @@ Of the 3,995 purchases outside the 2025 funnel, 3,423 came from checkouts where 
 
 On the third page, select Mobile, ES and PT. Across those two markets, tracking coverage fell from 82.08% in April 2025 to 62.12% in May. For the full year, mobile purchases outside the funnel increased from 639 to 1,358. That's 719 more, partly offset by 166 fewer elsewhere.
 
-I'd check what changed in May for those mobile sites, starting with tracking availability and the order in which events are recorded. The data doesn't identify the cause. Until that's clear, I'd use booking records to report sales and the tracked funnel to investigate behaviour only where coverage is comparable. The [monthly review guide](../powerbi/README.md#monthly-performance-review) sets out how the team could handle this type of discrepancy.
+I'd check what changed in May for those mobile sites, starting with tracking availability and the order in which events are recorded. The data doesn't identify the cause. Until that's clear, I'd use booking records to report sales and the tracked funnel to investigate behaviour only where coverage is comparable. The [monthly review guide](monthly-review.md) sets out how the team could handle this type of discrepancy.
 
 ## How to check the figures
 
