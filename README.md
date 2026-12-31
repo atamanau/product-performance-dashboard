@@ -47,6 +47,8 @@ In Power BI, selecting Bicycle space filters the offers, not the checkout table.
 
 The [measurement notes](docs/measurement.md) define the denominators. The [data guide](docs/data.md) includes the expected import totals and a guide to the source files.
 
+The report's logic is in the [SQL preparation](prepare.sql) and the [DAX measures](<powerbi/Travel Extras.SemanticModel/definition/tables/Metrics.tmdl>). The Python generates the fictional bookings and runs the SQL preparation locally to create the two files Power BI imports.
+
 ## About this case study
 
 In my work with product teams, I've defined KPIs, prepared reporting tables in SQL and built Power BI dashboards and their semantic models. One question that comes up when comparing products is who actually had the option to use each one.
