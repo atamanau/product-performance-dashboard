@@ -2,7 +2,7 @@
 
 A fictional European coach operator sold **11.7% more tickets** in 2025, but revenue from extras grew by only **2.9%**. The first page shows where the two figures diverged. The other two help a product manager decide whether to look at capacity, the offer itself or the tracking.
 
-[Open the project locally](powerbi/README.md#refresh-locally) · [Read the business analysis](docs/findings.md) · [Run a monthly review](powerbi/README.md#monthly-performance-review)
+[Download the report](<powerbi/Travel Extras.pbix>) · [Open the project locally](powerbi/README.md#refresh-locally) · [Read the business analysis](docs/findings.md) · [Run a monthly review](docs/monthly-review.md)
 
 ![Sales overview for 2025. The operator sold 56,467 tickets and earned EUR 142,431 from extras, or EUR 2.52 per paid ticket.](figures/sales-overview.png)
 
