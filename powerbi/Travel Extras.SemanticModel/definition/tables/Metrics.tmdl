@@ -49,7 +49,7 @@ table Metrics
 
 	measure 'Revenue PY' =
 			VAR BaseYear = SELECTEDVALUE('Calendar'[Year]) - 1
-			RETURN IF(BaseYear = 2024, CALCULATE([Extra revenue], 'Calendar'[Year] = BaseYear))
+			RETURN IF(BaseYear IN ALL('Calendar'[Year]), CALCULATE([Extra revenue], 'Calendar'[Year] = BaseYear))
 		formatString: "€"#,0
 		displayFolder: Comparison
 		lineageTag: fa0b7ff0-fe53-4ba8-b061-8bb5cef7adb8
